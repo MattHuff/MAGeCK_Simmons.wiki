@@ -130,6 +130,20 @@ I created an environment containing necessary packages for this steps. You can i
 mamba env create --file bowtie2.yaml
 ```
 
+### Bowtie2 Index Files
+
+Bowtie2 requires an index file, which serves as a way to make alignment simpler for the computer. We will use the library files we have created so far to create this index, but you can only index a FASTA format file. First, we will create a FASTA version of this library file:
+
+```
+awk -F ',' '{print ">"$1"\n"$2}' human_geckov2_library_a_09mar2015.MAGeCK.csv > HumanA_library.fa
+```
+
+This command was derived from the MAGeCK advanced documentation, but it does not take into account the fact that our input file has a header line; you will need to delete the first two lines of this FASTA file so that you are left with only true sequence data. Now, generate the index files with the following command:
+
+```
+bowtie2-build HumanA_library.fa bowtie2_ind_HumanA
+```
+
 ### Cutadapt
 
 ```
