@@ -96,28 +96,52 @@ We will run MAGeCK on the raw read FASTQ files. MAGeCK will estimate sgRNA lengt
 
 ### May 2023 Data
 
+#### Concatenate Gecko v2 libraries
+
+```
+cat human_geckov2_library_a_09mar2015.MAGeCK.csv human_geckov2_library_b_09mar2015.MAGeCK.csv > combined_human_geckov2_library_09mar2015.MAGeCK.csv
+```
+
 #### Day 6 (Paired-End)
 
 ```
-mageck count -l human_geckov2_library_a_09mar2015.MAGeCK.csv -n HumanA_L30H30_day6 --sample-label L30,H30 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R2_001.fastq.gz
+mageck count -l combined_human_geckov2_library_09mar2015.MAGeCK.csv -n Human_L30H30_day6 --sample-label L30,H30 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R2_001.fastq.gz
+
+# Test 1: L30 as control
+mageck test -k Human_L30H30_day6.count.txt -t H30 -c L30 -n Human_L30H30_day6_test
+
+# Test 2: H30 as control
+mageck test -k Human_L30H30_day6.count.txt -t L30 -c H30 -n Human_H30L30_day6_test
 ```
 
 #### Day 7 (Paired-End)
 
 ```
-mageck count -l human_geckov2_library_a_09mar2015.MAGeCK.csv -n HumanA_L30H30_day7 --sample-label L30,H30 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R2_001.fastq.gz
+mageck count -l combined_human_geckov2_library_09mar2015.MAGeCK.csv -n Human_L30H30_day7 --sample-label L30,H30 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R2_001.fastq.gz
+
+# Test 1: L30 as control
+mageck test -k Human_L30H30_day7.count.txt -t H30 -c L30 -n Human_L30H30_day7_test
+
+# Test 2: H30 as control
+mageck test -k Human_L30H30_day7.count.txt -t L30 -c H30 -n Human_H30L30_day7_test
 ```
 
 #### H30 (Paired-End)
 
 ```
-mageck count -l human_geckov2_library_a_09mar2015.MAGeCK.csv -n HumanA_day6day7_H30 --sample-label day6,day7 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R2_001.fastq.gz
+mageck count -l combined_human_geckov2_library_09mar2015.MAGeCK.csv -n Human_day6day7_H30 --sample-label day6,day7 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R2_001.fastq.gz
+
+# Test
+mageck test -k Human_day6day7_H30.count.txt -t day7 -c day6 -n Human_day6day7_H30_test
 ```
 
 #### L30 (Paired-End)
 
 ```
-mageck count -l human_geckov2_library_a_09mar2015.MAGeCK.csv -n HumanA_day6day7_L30 --sample-label day6,day7 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R2_001.fastq.gz
+mageck count -l combined_human_geckov2_library_09mar2015.MAGeCK.csv -n Human_day6day7_L30 --sample-label day6,day7 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R2_001.fastq.gz
+
+# Test
+mageck test -k Human_day6day7_L30.count.txt -t day7 -c day6 -n Human_day6day7_L30_test
 ```
 
 ## Cutadapt and Bowtie2 - attempts to introduce mismatching
