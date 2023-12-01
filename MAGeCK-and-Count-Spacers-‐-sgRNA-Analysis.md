@@ -126,6 +126,18 @@ mageck test -k Human_L30H30_day7.count.txt -t H30 -c L30 -n Human_L30H30_day7_te
 mageck test -k Human_L30H30_day7.count.txt -t L30 -c H30 -n Human_H30L30_day7_test
 ```
 
+#### Biological Replicates
+
+```
+mageck count -l combined_human_geckov2_library_09mar2015.MAGeCK.csv -n Human_BioReps --sample-label L30_day6,L30_day7,H30_day6,H30_day7 --fastq joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R1_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R1_001.fastq.gz --fastq-2 joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day6_S1_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/L30_Day7_S3_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day6_S2_R2_001.fastq.gz joshilab-ajcgc-aj-17582-PwhqP7oLgX0D5w1r/H30_Day7_S4_R2_001.fastq.gz
+
+# Test 1: L30 Samples as Controls
+mageck test -k Human_BioReps.count.txt -t H30_day6,H30_day7 -c L30_day6,L30_day7 -n Human_BioReps_L30_test
+
+# Test 2: H30 Samples as Controls
+mageck test -k Human_BioReps.count.txt -t L30_day6,L30_day7 -c H30_day6,H30_day7 -n Human_BioReps_H30_test
+```
+
 #### H30 (Paired-End)
 
 ```
